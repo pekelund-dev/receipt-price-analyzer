@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(${pageTitle}, ~{::section})}">
+<head>
+    <title th:text="${pageTitle != null} ? ${pageTitle} : #{page.statistics.title}">Statistik</title>
+</head>
+<body>
+<section>
+    <div class="row py-4">
+        <div class="col-12">
+            <h1 class="fw-bold mb-3" th:text="#{dashboard.statistics.heading}">Kontostatistik</h1>
+            <p class="text-muted mb-0" th:text="#{dashboard.statistics.description}">Beskrivning</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-3 col-sm-6" th:if="${admin}">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase text-primary">
+                        <a th:href="@{/dashboard/statistics/users}" class="text-decoration-none text-primary" th:text="#{dashboard.statistics.cards.users}">Registrerade</a>
+                    </h2>
+                    <p class="display-6 fw-bold mb-0" th:text="${statistics.totalUsers}">0</p>
+                    <p class="text-muted small mb-0" th:if="${!statistics.userCountAccurate}">
+                        <span th:text="#{dashboard.statistics.cards.users.fallback}">Fallback</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase text-primary">
+                        <a th:href="@{/receipts}" class="text-decoration-none text-primary" th:text="#{dashboard.statistics.cards.receipts}">Kvitton</a>
+                    </h2>
+                    <p class="display-6 fw-bold mb-0"
+                       th:text="${statistics.receiptDataAvailable ? (admin ? statistics.personalReceiptCount + ' (' + statistics.totalReceipts + ')' : statistics.personalReceiptCount) : '--'}">--</p>
+                    <p class="text-muted small mb-0" th:if="${!statistics.receiptDataAvailable}">
+                        <span th:text="#{dashboard.statistics.cards.receipts.fallback}">Info</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase text-primary">
+                        <a th:href="@{/dashboard/statistics/stores}" class="text-decoration-none text-primary" th:text="#{dashboard.statistics.cards.stores}">Butiker</a>
+                    </h2>
+                    <p class="display-6 fw-bold mb-0"
+                       th:text="${statistics.receiptDataAvailable ? (admin ? statistics.personalStoreCount + ' (' + statistics.totalStores + ')' : statistics.personalStoreCount) : '--'}">--</p>
+                    <p class="text-muted small mb-0" th:if="${!statistics.receiptDataAvailable}">
+                        <span th:text="#{dashboard.statistics.cards.stores.fallback}">Info</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase text-primary">
+                        <a th:href="@{/dashboard/statistics/items}" class="text-decoration-none text-primary" th:text="#{dashboard.statistics.cards.items}">Artiklar</a>
+                    </h2>
+                    <p class="display-6 fw-bold mb-0"
+                       th:text="${statistics.receiptDataAvailable ? (admin ? statistics.personalItemCount + ' (' + statistics.totalItems + ')' : statistics.personalItemCount) : '--'}">--</p>
+                    <p class="text-muted small mb-0" th:if="${!statistics.receiptDataAvailable}">
+                        <span th:text="#{dashboard.statistics.cards.items.fallback}">Info</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase text-primary">
+                        <a th:href="@{/dashboard/statistics/tags}" class="text-decoration-none text-primary">Taggar</a>
+                    </h2>
+                    <p class="display-6 fw-bold mb-0" th:text="${statistics.totalTags}">0</p>
+                    <p class="text-muted small mb-0">Tillgängliga taggar</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="card h-100 shadow-sm" th:classappend="${(admin ? statistics.failedReceipts : statistics.personalFailedReceiptCount) > 0} ? 'border-danger' : ''">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase" th:classappend="${(admin ? statistics.failedReceipts : statistics.personalFailedReceiptCount) > 0} ? 'text-danger' : 'text-primary'">
+                        <a th:href="@{/receipts/errors}" class="text-decoration-none" th:classappend="${(admin ? statistics.failedReceipts : statistics.personalFailedReceiptCount) > 0} ? 'text-danger' : 'text-primary'">Felaktiga</a>
+                    </h2>
+                    <p class="display-6 fw-bold mb-0" th:classappend="${(admin ? statistics.failedReceipts : statistics.personalFailedReceiptCount) > 0} ? 'text-danger' : ''"
+                       th:text="${admin ? statistics.personalFailedReceiptCount + ' (' + statistics.failedReceipts + ')' : statistics.personalFailedReceiptCount}">0</p>
+                    <p class="text-muted small mb-0">Kvitton som misslyckades</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase text-primary" th:text="#{dashboard.statistics.cards.last-month}">Förra månaden</h2>
+                    <p class="display-5 fw-bold mb-2"
+                       th:text="${statistics.personalTotalsAvailable} ? ${statistics.formatAmount(statistics.lastMonthTotal)} : '--'">--</p>
+                    <p class="text-muted mb-0" th:if="${!statistics.personalTotalsAvailable}">
+                        <span th:text="#{dashboard.statistics.cards.last-month.fallback}">Info</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-semibold text-uppercase text-primary" th:text="#{dashboard.statistics.cards.this-month}">Den här månaden</h2>
+                    <p class="display-5 fw-bold mb-2"
+                       th:text="${statistics.personalTotalsAvailable} ? ${statistics.formatAmount(statistics.currentMonthTotal)} : '--'">--</p>
+                    <p class="text-muted mb-0" th:if="${!statistics.personalTotalsAvailable}">
+                        <span th:text="#{dashboard.statistics.cards.this-month.fallback}">Info</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Statistics Section -->
+    <div class="row mt-5" th:if="${statistics.yearlyStatisticsAvailable and !statistics.monthlyTotals.isEmpty()}">
+        <div class="col-12">
+            <h2 class="h4 fw-bold mb-3" th:text="#{dashboard.statistics.monthly.heading}">Månadsspendering per år</h2>
+            <p class="text-muted" th:text="#{dashboard.statistics.monthly.description}">Detaljerad uppdelning av spendering per månad för varje år.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1" th:if="${statistics.yearlyStatisticsAvailable}">
+        <div class="col-12" th:each="yearEntry : ${statistics.monthlyTotals}">
+            <div class="card shadow-sm">
+                <div class="card-header bg-body-tertiary">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="h5 mb-0 fw-bold d-inline">
+                                <a th:href="@{/dashboard/statistics/year/{year}(year=${yearEntry.key})}" 
+                                   class="text-decoration-none" 
+                                   th:text="${yearEntry.key}">2024</a>
+                                <span class="ms-2 text-muted fw-normal" th:text="'(' + ${statistics.formatAmount(statistics.yearlyTotals.get(yearEntry.key))} + ' kr)'">
+                                    (1234.56 kr)
+                                </span>
+                            </h3>
+                            <!-- Reconciled count badge -->
+                            <span th:if="${statistics.yearlyReconciled.containsKey(yearEntry.key) and statistics.yearlyReconciled.get(yearEntry.key) > 0}" 
+                                  class="ms-2 badge bg-info-subtle text-info border border-info-subtle">
+                                <i class="bi bi-check2-circle me-1"></i>
+                                <span th:text="${statistics.yearlyReconciled.get(yearEntry.key)} + ' avstämda'">0 avstämda</span>
+                            </span>
+                            <!-- Discount information with expandable details -->
+                            <span th:if="${statistics.yearlyDiscounts.containsKey(yearEntry.key) and statistics.yearlyDiscounts.get(yearEntry.key).compareTo(T(java.math.BigDecimal).ZERO) > 0}" 
+                                  class="ms-2">
+                                <span class="badge bg-success-subtle text-success">
+                                    <i class="bi bi-piggy-bank-fill me-1"></i>
+                                    <span th:text="${statistics.formatAmount(statistics.yearlyDiscounts.get(yearEntry.key))} + ' kr sparade'">0.00 kr sparade</span>
+                                </span>
+                                <button class="btn btn-sm btn-link text-success p-0 ms-1" 
+                                        type="button" 
+                                        data-bs-toggle="collapse" 
+                                        th:attr="data-bs-target=${'#discountDetails' + yearEntry.key}"
+                                        th:aria-controls="${'discountDetails' + yearEntry.key}"
+                                        aria-expanded="false">
+                                    <i class="bi bi-chevron-down"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Expandable discount breakdown -->
+                    <div th:if="${statistics.yearlyDiscounts.containsKey(yearEntry.key) and statistics.yearlyDiscounts.get(yearEntry.key).compareTo(T(java.math.BigDecimal).ZERO) > 0}"
+                         class="collapse mt-2" 
+                         th:id="${'discountDetails' + yearEntry.key}">
+                        <div class="card card-body bg-body small">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <strong>Allmänna rabatter:</strong>
+                                    <span th:text="${statistics.yearlyGeneralDiscounts.containsKey(yearEntry.key) ? statistics.formatAmount(statistics.yearlyGeneralDiscounts.get(yearEntry.key)) + ' kr' : '0.00 kr'}">0.00 kr</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Varuspecifika rabatter:</strong>
+                                    <span th:with="itemDiscounts=${statistics.yearlyDiscounts.get(yearEntry.key).subtract(statistics.yearlyGeneralDiscounts.getOrDefault(yearEntry.key, T(java.math.BigDecimal).ZERO))}"
+                                          th:text="${statistics.formatAmount(itemDiscounts)} + ' kr'">0.00 kr</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-4 col-sm-6" th:each="monthEntry : ${yearEntry.value}">
+                            <a th:href="@{/dashboard/statistics/year/{year}/month/{month}(year=${yearEntry.key},month=${monthEntry.key.getValue()})}" 
+                               class="text-decoration-none">
+                                <div class="card h-100 border-primary-subtle hover-shadow">
+                                    <div class="card-body text-center p-3">
+                                        <h4 class="h6 fw-semibold mb-2 text-primary" 
+                                            th:text="#{|dashboard.statistics.month.${monthEntry.key.toString().toLowerCase()}|}">Januari</h4>
+                                        <p class="mb-0 fw-bold text-body" th:text="${statistics.formatAmount(monthEntry.value)} + ' kr'">0.00 kr</p>
+                                        <!-- Monthly reconciled count -->
+                                        <p th:if="${statistics.monthlyReconciled.containsKey(yearEntry.key) and statistics.monthlyReconciled.get(yearEntry.key).containsKey(monthEntry.key)}"
+                                           class="mb-0 mt-1">
+                                            <span class="badge bg-info-subtle text-info border border-info-subtle small">
+                                                <i class="bi bi-check2-circle me-1"></i>
+                                                <span th:text="${statistics.monthlyReconciled.get(yearEntry.key).get(monthEntry.key)} + ' avstämda'">0 avstämda</span>
+                                            </span>
+                                        </p>
+                                        <!-- Monthly discount information -->
+                                        <p th:if="${statistics.monthlyDiscounts.containsKey(yearEntry.key) and statistics.monthlyDiscounts.get(yearEntry.key).containsKey(monthEntry.key)}" 
+                                           class="mb-0 mt-2">
+                                            <span class="badge bg-success-subtle text-success small">
+                                                <i class="bi bi-piggy-bank-fill me-1"></i>
+                                                <span th:text="${statistics.formatAmount(statistics.monthlyDiscounts.get(yearEntry.key).get(monthEntry.key))} + ' kr sparade'">0.00 kr sparade</span>
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3" th:if="${statistics.yearlyStatisticsAvailable and statistics.yearlyTotals.isEmpty()}">
+        <div class="col-12">
+            <div class="alert alert-info" role="alert">
+                <span th:text="#{dashboard.statistics.yearly.empty}">Ingen spenderingsdata tillgänglig ännu.</span>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

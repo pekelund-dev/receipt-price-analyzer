@@ -1,0 +1,589 @@
+:root {
+    color-scheme: light dark;
+}
+
+[data-bs-theme="light"] {
+    color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    min-height: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: none;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.app-navbar {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 55%, #0a58ca 100%);
+    color: #ffffff;
+}
+
+.app-navbar .navbar-brand,
+.app-navbar .navbar-nav .nav-link,
+.app-navbar .navbar-text {
+    color: #f8fafc;
+}
+
+.app-navbar .navbar-brand:hover,
+.app-navbar .navbar-brand:focus {
+    color: #ffffff;
+}
+
+.app-navbar .navbar-nav .nav-link.disabled {
+    color: rgba(248, 250, 252, 0.6);
+}
+
+.app-navbar .navbar-toggler {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.35rem 0.85rem rgba(13, 110, 253, 0.35);
+    flex-shrink: 0;
+}
+
+.app-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.35);
+}
+
+/* The toggler is positioned on the left on mobile via order-0 */
+.app-navbar .navbar-brand {
+    flex-grow: 1;
+}
+
+@media (min-width: 992px) {
+    /* On desktop, hide the toggler and reset flex ordering for standard layout */
+    .app-navbar .navbar-toggler {
+        display: none;
+    }
+    
+    .app-navbar .navbar-brand {
+        flex-grow: 0;
+        order: unset;
+    }
+    
+    .app-navbar .navbar-collapse {
+        order: unset;
+    }
+}
+
+.app-navbar .navbar-toggler-icon {
+    background-image: none;
+    width: 20px;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 999px;
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.app-navbar .navbar-toggler-icon::before,
+.app-navbar .navbar-toggler-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 20px;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 999px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.app-navbar .navbar-toggler-icon::before {
+    top: -6px;
+}
+
+.app-navbar .navbar-toggler-icon::after {
+    top: 6px;
+}
+
+.app-navbar .navbar-toggler[aria-expanded='true'] .navbar-toggler-icon {
+    background-color: transparent;
+}
+
+.app-navbar .navbar-toggler[aria-expanded='true'] .navbar-toggler-icon::before {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.app-navbar .navbar-toggler[aria-expanded='true'] .navbar-toggler-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+
+.navbar-action-btn {
+    border: none;
+    background: transparent;
+    color: #ffffff;
+}
+
+.navbar-action-btn:hover,
+.navbar-action-btn:focus,
+.navbar-action-btn:active {
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.navbar-action-btn:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
+}
+
+
+.language-flag {
+    width: 22px;
+    height: 14px;
+    border-radius: 2px;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+.dropdown-item .language-flag {
+    width: 24px;
+    height: 16px;
+}
+
+
+.language-dropdown-menu {
+    min-width: 0;
+    width: auto;
+    padding-inline: 0.35rem;
+}
+
+.language-dropdown-menu .dropdown-item {
+    width: auto;
+    padding: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-navbar .navbar-nav .nav-link {
+    font-weight: 500;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-navbar .navbar-nav .nav-link:hover,
+.app-navbar .navbar-nav .nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.nav-link.active {
+    font-weight: 600;
+}
+
+.firestore-read-counter {
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding-inline: 0.75rem;
+}
+
+.user-avatar,
+.user-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.25);
+    color: #0d6efd;
+}
+
+.user-avatar-sm,
+.user-badge-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+}
+
+.user-avatar-lg,
+.user-badge-lg {
+    width: 96px;
+    height: 96px;
+    font-size: 1.75rem;
+}
+
+.user-badge {
+    text-transform: uppercase;
+}
+
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(248, 250, 252, 0.98);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1055;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.splash-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Default card styling - excludes cards with any Bootstrap border utility (border-*, border-0, etc.)
+   Note: Custom class names containing "border-" as a substring will also be excluded */
+.card:not([class*='border-']) {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0.75rem 1.75rem rgba(15, 23, 42, 0.08);
+}
+
+.btn-primary {
+    box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.25);
+}
+
+footer {
+    background-color: #f1f5f9;
+}
+
+main > .container {
+    padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.upload-dropzone {
+    border: 2px dashed rgba(13, 110, 253, 0.35);
+    border-radius: 1rem;
+    background-color: rgba(13, 110, 253, 0.05);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.upload-dropzone.is-dragover {
+    border-style: solid;
+    background-color: rgba(13, 110, 253, 0.12);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.dropzone-icon {
+    font-size: 2.75rem;
+}
+
+.receipt-upload .list-group-item {
+    border-left: 0;
+    border-right: 0;
+}
+
+.receipt-upload .list-group-item:first-child {
+    border-top: 0;
+}
+
+.receipt-upload .list-group-item:last-child {
+    border-bottom: 0;
+}
+
+.details-toggle {
+    cursor: pointer;
+}
+
+.details-toggle-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.2s ease-in-out;
+    display: inline-block;
+}
+
+details.receipt-table[open] .details-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.chart-container {
+    position: relative;
+    min-height: 180px;
+    height: clamp(180px, 28vh, 260px);
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.table-group-summary {
+    background-color: #f1f5f9;
+}
+
+.table-group-summary td {
+    border-top: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.table-group-summary .btn {
+    font-weight: 600;
+}
+
+.table-group-item td {
+    border-top: none;
+}
+
+.table-group-item td:first-child {
+    position: relative;
+}
+
+.table-group-item td:first-child::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: rgba(13, 110, 253, 0.4);
+}
+
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+th.sortable:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.overview-week-indicators {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.overview-week-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.overview-week-indicator-label {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.overview-week-indicator-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    margin-top: 0.25rem;
+    background-color: rgba(100, 116, 139, 0.35);
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.overview-week-indicator.has-receipt .overview-week-indicator-dot {
+    background-color: var(--bs-primary);
+    transform: scale(1.1);
+}
+
+.overview-month-indicators {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.overview-month-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.7rem;
+    color: #64748b;
+}
+
+.overview-month-indicator.outside-range {
+    visibility: hidden;
+}
+
+.overview-month-indicator-label {
+    font-weight: 600;
+}
+
+.overview-month-indicator-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    margin-top: 0.2rem;
+    background-color: rgba(100, 116, 139, 0.25);
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.overview-month-indicator.has-receipt .overview-month-indicator-dot {
+    background-color: var(--bs-primary);
+    transform: scale(1.05);
+}
+
+.hover-shadow {
+    transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.15);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 991.98px) {
+    .app-navbar .navbar-collapse {
+        margin-top: 0.75rem;
+        padding: 1rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+    }
+
+    .app-navbar .navbar-nav {
+        gap: 0.35rem;
+        margin-bottom: 0;
+    }
+
+    
+.app-navbar .navbar-nav .nav-link {
+        padding: 0.65rem 0.85rem;
+    }
+
+    .app-navbar .navbar-nav .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .firestore-read-counter {
+        font-size: 0.8rem;
+    }
+    
+    .mobile-user-actions {
+        margin-left: -1rem;
+        margin-right: -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .mobile-user-actions .btn {
+        text-align: center;
+    }
+
+}
+
+.adsterra-banner-wrapper {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.adsterra-banner {
+    width: 320px;
+    height: 50px;
+}
+
+@media (max-width: 575.98px) {
+    .table-responsive {
+        border-radius: 0.85rem;
+        box-shadow: 0 0.65rem 1.5rem rgba(15, 23, 42, 0.08);
+        background-color: #ffffff;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-responsive .table {
+        margin-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   Dark mode overrides
+   Bootstrap 5.3 handles its own components via [data-bs-theme="dark"] on <html>.
+   These rules override custom CSS that uses hardcoded light-mode values.
+   ========================================================================== */
+
+[data-bs-theme="dark"] body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] footer {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .table-group-summary {
+    background-color: var(--bs-tertiary-bg);
+}
+
+[data-bs-theme="dark"] .table-group-summary td {
+    border-bottom-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .card:not([class*='border-']) {
+    box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="dark"] .upload-dropzone {
+    border-color: rgba(99, 155, 255, 0.4);
+    background-color: rgba(99, 155, 255, 0.08);
+}
+
+[data-bs-theme="dark"] .upload-dropzone.is-dragover {
+    background-color: rgba(99, 155, 255, 0.18);
+}
+
+[data-bs-theme="dark"] .overview-week-indicator,
+[data-bs-theme="dark"] .overview-month-indicator {
+    color: var(--bs-secondary-color);
+}
+
+[data-bs-theme="dark"] .adsterra-banner-wrapper {
+    background-color: var(--bs-tertiary-bg);
+    border-bottom-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .splash-screen {
+    background: color-mix(in srgb, var(--bs-body-bg) 98%, transparent);
+}
+
+[data-bs-theme="dark"] .hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(99, 155, 255, 0.2);
+}
+
+@media (max-width: 575.98px) {
+    [data-bs-theme="dark"] .table-responsive {
+        background-color: var(--bs-body-bg);
+        box-shadow: 0 0.65rem 1.5rem rgba(0, 0, 0, 0.3);
+    }
+}
+
+
+/* Dark mode toggle icon — controlled by CSS so the correct icon shows immediately */
+.theme-icon-dark { display: none; }
+[data-bs-theme="dark"] .theme-icon-dark { display: inline; }
+[data-bs-theme="dark"] .theme-icon-light { display: none; }
